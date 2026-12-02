@@ -2,16 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Remessas Lafelli</title>
+<title>Lafelli EPI's</title>
+</head>
+<body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 /* Layout: celular = uma coluna com menu fixo embaixo; computador (900px+) = menu lateral + conteúdo. Tema claro único, por escolha: fundo branco, letra preta, azul só nas ações e seleções, âmbar para o que falta lavar e para pausa, verde para o que está pronto. */
 :root{
   --bg:#ffffff; --fg:#111111; --muted:#5f5f5f; --line:#e0e0e0; --line2:#d4d4d4;
   --accent:#1f4fc4; --accent-hover:#183d99; --accent-bg:#ebf0fc;
-  --ok:#1d7a44; --ok-bg:#eaf5ee; --warn:#ea580c; --warn-bg:#fff1e8; --bad:#b3261e; --bad-bg:#fbeaea;
+  --ok:#1d7a44; --ok-bg:#eaf5ee; --warn:#c2410c; --warn-bg:#fff1e8; --bad:#b3261e; --bad-bg:#fbeaea;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
@@ -34,14 +36,15 @@ button{cursor:pointer}
 .navl{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 12px;border-radius:10px;border:0;background:none;color:var(--muted);font-size:17px;font-weight:600;text-align:left;width:100%}
 .navl svg{width:30px;height:30px;flex:none}
 .navl.on{background:var(--accent-bg);color:var(--accent);font-weight:700}
-.side .btn{margin-top:14px}
+.side .btn{margin-top:14px;font-size:16px;gap:8px;padding:0 12px;white-space:nowrap}
+.side .btn svg{width:24px;height:24px}
 .side .sstat{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:0 6px}
 
 /* menu de baixo (celular) */
-.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(4px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(4px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
 @media (min-width:900px){.bottom{display:none}}
-.navb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;border:0;background:none;color:var(--muted);font-size:13px;font-weight:600}
-.navb svg{width:32px;height:32px}
+.navb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;padding:0 1px;min-width:0}
+.navb svg{width:30px;height:30px}
 .navb.on{color:var(--accent);font-weight:700}
 .navb.on svg{stroke-width:2.5}
 
@@ -90,6 +93,17 @@ h2.s{margin:0;font-family:var(--display);font-size:18px;font-weight:700;text-tra
 .bal{display:flex;gap:14px;font-size:15px;flex-wrap:wrap;justify-content:flex-end;font-variant-numeric:tabular-nums}
 .empty{border:1.5px dashed var(--line2);border-radius:10px;padding:18px;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .pend{font-size:13px;color:var(--warn);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.msg.info{display:flex;gap:10px;align-items:flex-start;border-color:var(--line2);color:var(--fg);background:#f6f6f6}
+.msg.info svg{width:22px;height:22px;flex:none;color:var(--muted);margin-top:1px}
+.today{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:16px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
+.today b{font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.05em;color:var(--fg)}
+.today strong{color:var(--fg);font-size:20px;font-variant-numeric:tabular-nums}
+.zrow{display:flex;flex-wrap:wrap;gap:4px 8px;padding:10px 14px;background:#fafafa;font-size:14px;color:var(--muted)}
+.zrow span:first-child{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;align-self:center}
+.tnew{display:flex;align-items:center;gap:4px}
+.tnew svg{width:30px;height:30px;stroke-width:3;flex:none;color:var(--accent)}
+@media (min-width:900px){.cta-m{display:none!important}}
 
 .who{display:flex;align-items:center;gap:8px;border:0;background:none;padding:6px 0;font-size:14px;color:var(--muted);text-align:left}
 .who::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
@@ -160,7 +174,7 @@ h2.s{margin:0;font-family:var(--display);font-size:18px;font-weight:700;text-tra
 .kn small{font-size:13px;font-weight:600;color:var(--muted);margin-left:3px}
 .kv.falta{background:var(--warn-bg)}.kv.falta .kn{color:var(--warn)}
 .kv.pronto{background:var(--ok-bg)}.kv.pronto .kn{color:var(--ok)}
-.kv.zero .kn{color:#9a9a9a}
+.kv.zero .kn{color:#767676}
 .cli{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
 .cli-info{display:flex;flex-direction:column;gap:4px;min-width:0}
 .cli-info strong{font-size:18px;overflow-wrap:anywhere}
@@ -168,7 +182,7 @@ h2.s{margin:0;font-family:var(--display);font-size:18px;font-weight:700;text-tra
 .kst{flex:none;display:grid;grid-template-columns:auto auto;column-gap:14px;row-gap:5px;align-items:baseline;padding-left:14px;border-left:1px solid var(--line)}
 .kst b{font-size:18px;font-weight:700;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums;color:var(--fg)}
 .kst b small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
-.kst b.falta{color:var(--warn)}.kst b.pronto{color:var(--ok)}.kst b.zero{color:#9a9a9a}
+.kst b.falta{color:var(--warn)}.kst b.pronto{color:var(--ok)}.kst b.zero{color:#767676}
 /* saldo do início em tabela: cabeçalho uma vez, valores alinhados à direita */
 .shead,.srow{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px;gap:12px;align-items:center;padding:10px 14px}
 .shead{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);background:#fafafa}
@@ -178,8 +192,8 @@ h2.s{margin:0;font-family:var(--display);font-size:18px;font-weight:700;text-tra
 .srow strong{font-size:16px;overflow-wrap:anywhere}
 .srow .n{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .srow .n small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
-.srow .n.falta{color:var(--warn)}.srow .n.pronto{color:var(--ok)}.srow .n.zero{color:#9a9a9a}
-@media (max-width:420px){.shead,.srow{grid-template-columns:minmax(0,1fr) 76px 76px;gap:8px;padding:10px 12px}}
+.srow .n.falta{color:var(--warn)}.srow .n.pronto{color:var(--ok)}.srow .n.zero{color:#767676}
+@media (max-width:420px){.shead,.srow{grid-template-columns:minmax(0,1fr) 84px 72px;gap:8px;padding:10px 12px}}
 .qtd{display:flex;flex-direction:column;align-items:flex-end;flex:none;line-height:1.05}
 .qtd b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .qtd small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -211,6 +225,40 @@ h2.s{margin:0;font-family:var(--display);font-size:18px;font-weight:700;text-tra
 .chip::before{content:"";width:9px;height:9px;border-radius:50%;background:#4cd47f}
 @media (prefers-reduced-motion:no-preference){.chip::before{animation:pulso 1.6s ease-in-out infinite}}
 @keyframes pulso{50%{opacity:.35}}
+/* conferência: nota x contado. A borda esquerda de cada item diz o estado: verde confere, vermelho falta, âmbar sobra */
+.cfbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0 10px;margin-top:-8px;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:8px}
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+.seg.s2 button{font-family:var(--display);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:8px}
+.cnum{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:0;min-width:22px;padding:1px 7px;border-radius:99px;background:var(--bad);color:#fff}
+.cftot{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px;color:var(--muted);font-weight:600}
+.cftot b{font-size:20px;color:var(--fg);font-variant-numeric:tabular-nums;margin-left:4px}
+.cftot .falta b{color:var(--bad)}.cftot .sobra b{color:var(--warn)}.cftot .ok b{color:var(--ok)}
+.verd{border:2px solid var(--line2);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.verd h2{margin:0;font-family:var(--display);font-size:24px;font-weight:700;line-height:1.05;text-transform:uppercase}
+.verd ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.verd.bad{border-color:var(--bad);background:var(--bad-bg)}.verd.bad h2{color:var(--bad)}
+.verd.ok{border-color:var(--ok);background:var(--ok-bg)}.verd.ok h2{color:var(--ok)}
+.cfgrid{display:grid;gap:10px}
+@media (min-width:1100px){.cfgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cfitem{border:1px solid var(--line);border-left:6px solid var(--line2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cfitem.ok{border-left-color:var(--ok)}.cfitem.falta{border-left-color:var(--bad)}.cfitem.sobra{border-left-color:var(--warn)}
+.cftop{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:center}
+.cfname{font-size:19px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.cfst{display:inline-block;margin-top:5px;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:#f2f2f2;color:var(--muted)}
+.cfitem.ok .cfst{background:var(--ok-bg);color:var(--ok)}.cfitem.falta .cfst{background:var(--bad-bg);color:var(--bad)}.cfitem.sobra .cfst{background:var(--warn-bg);color:var(--warn)}
+.nfbox{display:flex;flex-direction:column;gap:3px}
+.nfbox span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center}
+.nfi{height:52px;text-align:center;font-size:20px;font-weight:700;border:1.5px dashed var(--accent);border-radius:8px;background:var(--accent-bg);color:var(--fg);min-width:0;width:100%;font-variant-numeric:tabular-nums}
+.nfi::placeholder{color:#8a96b8}
+.cfitem .cnt{max-width:none}
+.cfacts{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.cfacts .btn.big{max-width:520px}
+.rep{font:14px/1.45 var(--body);width:100%;min-height:180px;border:1.5px solid var(--line2);border-radius:8px;padding:10px;background:#f6f6f6;color:var(--fg);resize:vertical}
+.estq{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.estq .eh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px;background:#fafafa;border-bottom:1px solid var(--line)}
+.estq .eh strong{font-size:18px}
+.estq .eh span{font-size:14px;color:var(--muted);font-weight:600}
+.estq .eh b{font-variant-numeric:tabular-nums}
 .toast{position:fixed;left:50%;bottom:100px;z-index:40;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;max-width:calc(100% - 32px)}
 @media (min-width:900px){.toast{bottom:28px}}
 /* ===== movimento: só quando algo muda, nunca em loop; desligado com "reduzir movimento" ===== */
@@ -262,8 +310,7 @@ h2.s{margin:0;font-family:var(--display);font-size:18px;font-weight:700;text-tra
 @keyframes sacode{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @keyframes respira{50%{opacity:.55}}
 </style>
-</head>
-<body>
+
 <div class="app">
   <aside class="side" id="side" aria-label="Menu"></aside>
   <main class="content" id="view"></main>
@@ -302,7 +349,7 @@ const OKEY="lafelli-rem-operadores";
 let OP=ler(OKEY,null)||{lista:[],atual:""};
 if(CFG.nome&&!OP.lista.some(n=>norm(n)===norm(CFG.nome))){OP.lista.push(CFG.nome);if(!OP.atual)OP.atual=CFG.nome;gravar(OKEY,OP)}
 function salvarOP(){gravar(OKEY,OP);if(OP.atual!==CFG.nome){CFG={...CFG,nome:OP.atual};gravar(CFGKEY,CFG)}}
-let base=ler(DKEY,null)||{clientes:[],materiais:MAT_PADRAO.map(([nome,pacote])=>({nome,pacote})),remessas:[],saldo:{},proximoCiclo:1,atualizado:null};
+let base=ler(DKEY,null)||{clientes:[],materiais:MAT_PADRAO.map(([nome,pacote])=>({nome,pacote})),remessas:[],saldo:{},saldoMat:null,proximoCiclo:1,atualizado:null};
 let D;
 const S={fx:{},opNovo:"",encConfirm:false,edit:null,eConfirm:false,hDel:null,view:"inicio",hf:"semana",hq:"",hOpen:null,cq:"",form:null,matEdit:null,matEditVal:"",matNovo:"",net:"",cfgMsg:"",cfgKind:"",rConfirm:false,pending:false};
 let R=ler(RKEY,null)||novoRascunho();
@@ -311,9 +358,35 @@ if(!R.operador&&OP.atual)R.operador=OP.atual;
 const salvarRascunho=()=>gravar(RKEY,R);
 const W=()=>S.edit||R;
 
+// ===================== conferência (nota x contagem física) =====================
+// Ao concluir, a contagem vai para a aba Movimentos da planilha e entra no estoque.
+const CKEY="lafelli-conf-atual", HKEY="lafelli-conf-hist";
+const novaConf=()=>({tipo:"coleta",cliente:"",coleta:{},entrega:{}});
+let CF=ler(CKEY,null);
+if(!CF||!CF.coleta||Array.isArray(CF.coleta))CF=novaConf();
+const salvarConf=()=>gravar(CKEY,CF);
+const pc=n=>n===1?"peça":"peças";
+const TIPOS={coleta:"Coleta",entrega:"Entrega"};
+function cStatus(r){
+  if(!r||r.nf==="")return r&&r.c>0?["","Falta a quantidade da nota"]:["","Aguardando a nota"];
+  const n=+r.nf;
+  if(r.c===n)return["ok","Confere"];
+  return r.c<n?["falta",`Faltam ${n-r.c} ${pc(n-r.c)}`]:["sobra",`Sobram ${r.c-n} ${pc(r.c-n)}`];
+}
+const cDiv=r=>{const s=cStatus(r)[0];return s==="falta"||s==="sobra"};
+const usada=r=>r&&(r.nf!==""||r.c>0);
+function cfMats(){
+  const cad=CF.cliente?D.clientes.find(c=>norm(c.nome)===norm(CF.cliente)):null;
+  const l=cad&&cad.materiais.length?[...cad.materiais]:D.materiais.map(m=>m.nome);
+  Object.keys(CF[CF.tipo]).forEach(m=>{if(usada(CF[CF.tipo][m])&&!l.some(x=>norm(x)===norm(m)))l.push(m)});
+  return l;
+}
+const cfRow=(t,m)=>CF[t][m]||(CF[t][m]={nf:"",c:0});
+const bulkConf=m=>CF.tipo==="coleta"?10:pacote(m);
+
 function rebuild(){D=JSON.parse(JSON.stringify(base));D.remessas.forEach(r=>{r.inicio=r.inicio||"";r.fim=r.fim||"";r._contado=!!(r.fim||!r.inicio)});ler(QKEY,[]).forEach(op=>aplicar(D,op,true))}
 const lavando=()=>D.remessas.find(r=>r.inicio&&!r.fim);
-const rotCiclo=r=>r.ciclo?"Ciclo "+r.ciclo:"Ciclo aguardando envio";
+const rotCiclo=r=>r.ciclo?"Ciclo "+r.ciclo:"Ainda não enviado";
 const clientesDe=r=>[...new Set(r.itens.map(i=>i.cliente))].join(", ");
 function saldoChave(d,nome){return Object.keys(d.saldo).find(k=>norm(k)===norm(nome))}
 function saldoDe(nome){
@@ -322,8 +395,24 @@ function saldoDe(nome){
   if("lavado" in s)return{falta:Math.max(0,(s.coletado||0)-s.lavado),pronto:Math.max(0,s.lavado-(s.entregue||0))};
   return s;
 }
+// saldo por cliente e material: coletado, lavado e entregue
+function smAdd(d,cliente,material,campo,q){
+  if(!d.saldoMat)return;
+  const ck=Object.keys(d.saldoMat).find(k=>norm(k)===norm(cliente))||cliente;
+  const c=d.saldoMat[ck]||(d.saldoMat[ck]={});
+  const mk=Object.keys(c).find(k=>norm(k)===norm(material))||material;
+  const x=c[mk]||(c[mk]={coletado:0,lavado:0,entregue:0});
+  x[campo]=Math.max(0,(x[campo]||0)+q);
+}
+function estoqueDe(cliente){
+  if(!D.saldoMat)return null;
+  const ck=Object.keys(D.saldoMat).find(k=>norm(k)===norm(cliente));
+  const c=ck?D.saldoMat[ck]:{};
+  return Object.keys(c).map(m=>({material:m,lavar:Math.max(0,(c[m].coletado||0)-(c[m].lavado||0)),limpo:Math.max(0,(c[m].lavado||0)-(c[m].entregue||0))}));
+}
+function limpoDe(cliente,material){const e=estoqueDe(cliente);if(!e)return null;const x=e.find(r=>norm(r.material)===norm(material));return x?x.limpo:0}
 function somaLavado(d,itens,sinal){
-  itens.forEach(i=>{
+  itens.forEach(i=>{smAdd(d,i.cliente,i.material,"lavado",sinal*i.qtd);
     const k=saldoChave(d,i.cliente)||i.cliente;
     const s=d.saldo[k]||(d.saldo[k]={coletado:0,entregue:0,lavado:0});
     if("lavado" in s)s.lavado=Math.max(0,s.lavado+sinal*i.qtd);
@@ -342,6 +431,14 @@ function aplicar(d,op,pend){
     else{r={id:op.id,ciclo:null,dataHora:op.dataHora,operador:op.operador,itens:op.itens,inicio:op.inicio||"",fim:op.fim||"",duracaoMin:op.duracaoMin,pausas:op.pausas||[],pendente:pend};d.remessas.unshift(r)}
     r._contado=!!(r.fim||!r.inicio);
     if(r._contado)somaLavado(d,r.itens,1);
+  }else if(op.acao==="conferencia"){
+    op.linhas.forEach(l=>{
+      const campo=l.tipo==="Entrega"?"entregue":"coletado",q=+l.contado||0;
+      const k=saldoChave(d,op.cliente)||op.cliente;
+      const s=d.saldo[k]||(d.saldo[k]={coletado:0,entregue:0,lavado:0});
+      if("lavado" in s)s[campo]=(s[campo]||0)+q;
+      smAdd(d,op.cliente,l.item,campo,q);
+    });
   }else if(op.acao==="excluir"){
     const i=d.remessas.findIndex(x=>x.id===op.id);
     if(i>=0){if(d.remessas[i]._contado)somaLavado(d,d.remessas[i].itens,-1);d.remessas.splice(i,1)}
@@ -363,7 +460,7 @@ function aplicar(d,op,pend){
 // ===================== sincronização com a planilha =====================
 function enfileirar(op){
   const fila=ler(QKEY,[]);
-  const chave=op.acao==="cliente"?"cli:"+norm(op.original||op.cliente.nome):(op.acao==="remessa"||op.acao==="excluir")?"rem:"+op.id:null;
+  const chave=op.acao==="cliente"?"cli:"+norm(op.original||op.cliente.nome):(op.acao==="remessa"||op.acao==="excluir")?"rem:"+op.id:op.acao==="conferencia"?"conf:"+op.id:null;
   const i=chave?fila.findIndex(o=>o._k===chave):-1;
   op._k=chave;
   if(i>=0)fila[i]=op;else fila.push(op);
@@ -380,7 +477,7 @@ async function enviar(){
       try{
         const r=await fetch(CFG.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...op,token:CFG.token})});
         j=await r.json();
-      }catch(e){S.net="Sem conexão com a planilha. Os registros ficam guardados neste aparelho e são enviados quando a internet voltar.";break}
+      }catch(e){S.net="Sem conexão com a planilha agora. O que você lançar fica guardado neste aparelho e é enviado sozinho quando a internet voltar.";break}
       if(!j.ok){S.net="A planilha recusou um envio: "+(j.erro||"erro desconhecido")+". Confira em Configurar.";break}
       fila.shift(); gravar(QKEY,fila); S.net="";
     }
@@ -392,11 +489,11 @@ async function atualizar(){
   try{
     const r=await fetch(CFG.url+"?acao=dados&token="+encodeURIComponent(CFG.token));
     const j=await r.json();
-    if(!j.ok)throw new Error(j.erro||"erro desconhecido");
-    if(!j.clientes)throw new Error("o código da planilha ainda é a versão antiga. Cole o novo Codigo.gs e publique uma nova versão");
-    base={clientes:j.clientes,materiais:j.materiais.length?j.materiais:base.materiais,remessas:j.remessas,saldo:j.saldo,proximoCiclo:j.proximoCiclo||1,atualizado:Date.now()};
+    if(!j.ok){const e=new Error(j.erro||"erro desconhecido");e.planilha=1;throw e}
+    if(!j.clientes){const e=new Error("o código da planilha ainda é a versão antiga. Cole o novo Codigo.gs e publique uma nova versão");e.planilha=1;throw e}
+    base={clientes:j.clientes,materiais:j.materiais.length?j.materiais:base.materiais,remessas:j.remessas,saldo:j.saldo,saldoMat:j.saldoMat||null,proximoCiclo:j.proximoCiclo||1,atualizado:Date.now()};
     gravar(DKEY,base); S.net=""; return true;
-  }catch(e){S.net="Não consegui atualizar os dados da planilha: "+(e.message||"sem conexão")+".";return false}
+  }catch(e){S.net=e.planilha?"A planilha não aceitou a conexão: "+e.message+". Confira em Configurar.":"Sem conexão com a planilha agora. O que você lançar fica guardado neste aparelho e é enviado sozinho quando a internet voltar.";return false}
 }
 
 // ===================== ícones =====================
@@ -416,15 +513,19 @@ const IC={
   pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
   check:'<path d="M5 12l5 5 9-10"/>',
+  conferencia:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.5 13l2.5 2.5 4.5-5"/>',
+  estoque:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>',
   sync:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const NAV=[["inicio","Início","inicio"],["historico","Remessas","remessas"],["clientes","Clientes","clientes"],["materiais","Materiais","materiais"]];
+const NAV=[["inicio","Início","inicio"],["conferencia","Conferência","conferencia"],["historico","Remessas","remessas"],["estoque","Estoque","estoque"],["clientes","Clientes","clientes"]];
+const NAV_LADO=[...NAV,["materiais","Materiais","materiais"]];
 
 // ===================== partes comuns =====================
 function statusHtml(){
   const n=ler(QKEY,[]).length;
-  return `<button class="who${configurado()?"":" off"}" data-act="go" data-v="config">${configurado()?"Conectado como "+esc(CFG.nome||"(sem nome)"):"Não conectado à planilha. Toque para configurar."}</button>`+
+  return `<button class="who${configurado()&&!S.net?"":" off"}" data-act="go" data-v="config">${!configurado()?"Não conectado à planilha. Toque para configurar.":S.net?"Sem conexão · "+esc(CFG.nome||"(sem nome)"):"Conectado como "+esc(CFG.nome||"(sem nome)")}</button>`+
     (n?`<span class="pend">${n===1?"1 registro aguardando envio":n+" registros aguardando envio"}</span>`:"");
 }
 function topo(){
@@ -432,7 +533,7 @@ function topo(){
   const l=lavando();
   return `<div class="topline"><span class="brand-m">Lafelli · Lavanderia</span><span>${DIAS[d.getDay()]}, ${z(d.getDate())}/${z(d.getMonth()+1)}</span></div><div class="mstat">${statusHtml()}</div>`+
     (l&&S.view!=="inicio"?`<button class="chip" data-act="go" data-v="inicio">Lavando · <span data-timer="${esc(l.inicio)}">${fmtClock(decorrido(l))}</span></button>`:"")+
-    (S.net?`<div class="msg warn">${esc(S.net)}</div>`:"");
+    (S.net?`<div class="msg info" role="status">${svg("sync")}<span>${esc(S.net)}</span></div>`:"");
 }
 function rotuloDia(s){
   const h=dataLocal(new Date()),o=dataLocal(new Date(Date.now()-864e5));
@@ -441,7 +542,7 @@ function rotuloDia(s){
 }
 function metricas(s,rotPronto){
   const m=(cls,rot,v)=>`<span class="kv ${v?cls:"zero"}"><span class="kl">${rot}</span><b class="kn">${v}<small>pç</small></b></span>`;
-  return`<span class="kvs">${m("falta","Restam",s.falta)}${m("pronto",rotPronto||"Pronto",s.pronto)}</span>`;
+  return`<span class="kvs">${m("falta","Para lavar",s.falta)}${m("pronto",rotPronto||"Limpo",s.pronto)}</span>`;
 }
 function linhaRemessa(r,clicavel){
   const cl=[...new Set(r.itens.map(i=>i.cliente))].join(", ");
@@ -465,10 +566,12 @@ const V={};
 V.inicio=()=>{
   const hoje=dataLocal(new Date());
   const rs=D.remessas.filter(r=>r.dataHora.slice(0,10)===hoje);
-  const pecas=rs.reduce((a,r)=>a+totalRem(r),0);
+  const pecas=rs.filter(r=>r.fim||!r.inicio).reduce((a,r)=>a+totalRem(r),0);
+  const naMaq=rs.filter(r=>r.inicio&&!r.fim).reduce((a,r)=>a+totalRem(r),0);
   const cls=[...D.clientes].sort((a,b)=>a.nome.localeCompare(b.nome,"pt"));
   const emAndamento=R.clientes.some(c=>c.itens.length);
-  const saldo=cls.length?`<div class="list"><div class="shead" aria-hidden="true"><span>Cliente</span><span>Restam</span><span>Pronto</span></div>${cls.map(c=>{const s=saldoDe(c.nome);return`<div class="srow"><strong>${esc(c.nome)}</strong><span class="n ${s.falta?"falta":"zero"}" aria-label="Restam ${s.falta} peças">${s.falta}<small>pç</small></span><span class="n ${s.pronto?"pronto":"zero"}" aria-label="Pronto ${s.pronto} peças">${s.pronto}<small>pç</small></span></div>`}).join("")}</div>`
+  const comp=cls.map(c=>({c,s:saldoDe(c.nome)})),pend=comp.filter(x=>x.s.falta||x.s.pronto),zerados=comp.filter(x=>!x.s.falta&&!x.s.pronto);
+  const saldo=cls.length?`<div class="list"><div class="shead" aria-hidden="true"><span>Cliente</span><span>Para lavar</span><span>Limpo</span></div>${pend.map(({c,s})=>`<div class="srow"><strong>${esc(c.nome)}</strong><span class="n ${s.falta?"falta":"zero"}" aria-label="Para lavar ${s.falta} peças">${s.falta}<small>pç</small></span><span class="n ${s.pronto?"pronto":"zero"}" aria-label="Limpo ${s.pronto} peças">${s.pronto}<small>pç</small></span></div>`).join("")}${zerados.length?`<div class="zrow"><span>${pend.length?"Sem pendências":"Nenhum cliente com peças"}</span><span>${zerados.map(x=>esc(x.c.nome)).join(", ")}</span></div>`:""}</div>`
     :`<div class="empty">Nenhum cliente cadastrado ainda.<button class="btn pri sm" data-act="novocli">${svg("plus")}Cadastrar cliente</button></div>`;
   const ult=D.remessas.slice(0,5);
   const l=lavando();
@@ -482,12 +585,12 @@ V.inicio=()=>{
     ${S.encConfirm?`<div class="abre" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-weight:700;flex-basis:100%">Encerrar esta lavagem agora?</span><button class="btn" data-act="encerrar">${svg("stop")}Sim, encerrar</button><button class="btn ghost" data-act="enc-nao">Não</button></div>`
       :`<div class="runbtns"><button class="btn${pz?"":" ghost"}" data-act="${pz?"retomar":"pausar"}">${svg(pz?"play":"pause")}${pz?"Retomar":"Pausar"}</button><button class="btn${pz?" ghost":""}" data-act="enc-confirm">${svg("stop")}Encerrar</button></div>`}
   </section>`:"";
-  return`${topo()}<h1 class="t">Remessas</h1>
+  return`${topo()}<h1 class="sr">Início</h1>
   ${run}
-  <button class="btn ${l?"":"pri "}big" data-act="nova">${svg("plus")}${emAndamento?"Continuar remessa em andamento":"Nova remessa"}</button>
-  <section class="sec"><h2 class="s">Hoje</h2><div class="stats"><div class="stat"><b>${rs.length}</b><span>${rs.length===1?"remessa":"remessas"}</span></div><div class="stat"><b>${pecas}</b><span>peças lavadas</span></div></div></section>
+  <button class="btn ${l?"":"pri "}big cta-m" data-act="nova">${svg("plus")}${emAndamento?"Continuar remessa":"Nova remessa"}</button>
+  <p class="today"><b>Hoje</b><span><strong>${rs.length}</strong> ${rs.length===1?"remessa":"remessas"}</span><span><strong>${pecas}</strong> ${pecas===1?"peça lavada":"peças lavadas"}</span>${naMaq?`<span><strong>${naMaq}</strong> na máquina</span>`:""}${(()=>{const n=ler(HKEY,[]).filter(c=>c.dataHora.slice(0,10)===hoje).length;return n?`<span><strong>${n}</strong> ${n===1?"conferência":"conferências"}</span>`:""})()}</p>
   <div class="cols">
-    <section class="sec"><div class="sechead"><h2 class="s">Saldo por cliente</h2><span class="hint" style="font-size:13px">total de peças, todos os itens</span></div>${saldo}</section>
+    <section class="sec"><div class="sechead"><h2 class="s">Saldo por cliente</h2><button class="link" data-act="go" data-v="estoque">Ver por material</button></div>${saldo}</section>
     <section class="sec"><div class="sechead"><h2 class="s">Últimas remessas</h2>${ult.length?'<button class="link" data-act="go" data-v="historico">Ver e gerenciar</button>':""}</div>${ult.length?`<div class="list">${ult.map(r=>linhaRemessa(r,false)).join("")}</div>`:'<div class="empty">Nenhuma remessa registrada ainda. Toque em "Nova remessa" quando carregar a máquina.</div>'}</section>
   </div>`;
 };
@@ -530,9 +633,9 @@ V.remessa=()=>{
       :`<button class="link" data-act="e-delask" style="align-self:flex-start;color:var(--bad)">Excluir remessa</button>`)
     :(X.clientes.length?`<button class="link" data-act="r-registrar" style="align-self:flex-start">Registrar sem cronômetro (lavagem já feita no horário acima)</button>`+
       (S.rConfirm?`<div class="msg bad abre" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">Descartar esta remessa?<button class="btn sm danger" data-act="r-descartar">Sim, descartar</button><button class="btn sm" data-act="r-nao">Não</button></div>`:`<button class="link" data-act="r-confirm" style="align-self:flex-start;color:var(--bad)">Descartar remessa</button>`):"");
-  return`<div class="subhead"><button class="iconbtn" data-act="${ed?"e-cancel":"go"}" data-v="inicio" aria-label="Voltar">${svg("back")}</button><h1 class="t2">${ed?"Editar remessa":"Nova remessa"}</h1><span class="badge num">${ed?(X.ciclo?"Ciclo "+X.ciclo:"Pendente"):"Ciclo "+prox}</span></div>
-  ${S.net?`<div class="msg warn">${esc(S.net)}</div>`:""}
-  ${!ed&&l?`<div class="msg warn">Há uma lavagem ${emPausa(l)?"em pausa":"em andamento"} (${rotCiclo(l)}, <span data-timer="${esc(l.inicio)}">${fmtClock(decorrido(l))}</span>). Você pode montar a próxima, mas só consegue iniciar depois de encerrar a atual.</div>`:""}
+  return`<div class="subhead"><button class="iconbtn" data-act="${ed?"e-cancel":"go"}" data-v="inicio" aria-label="Voltar">${svg("back")}</button><h1 class="t2${ed?"":" tnew"}">${ed?"Editar remessa":svg("plus")+"Remessa"}</h1><span class="badge num">${ed?(X.ciclo?"Ciclo "+X.ciclo:"Pendente"):"Ciclo "+prox}</span></div>
+  ${S.net?`<div class="msg info" role="status">${svg("sync")}<span>${esc(S.net)}</span></div>`:""}
+  ${!ed&&l?`<div class="msg info">${svg("remessas")}<span>Há uma lavagem ${emPausa(l)?"em pausa":"em andamento"} (${rotCiclo(l)}, <span data-timer="${esc(l.inicio)}">${fmtClock(decorrido(l))}</span>). Você pode montar a próxima, mas só consegue iniciar depois de encerrar a atual.</span></div>`:""}
   ${campos}
   ${X.clientes.map(cardCliente).join("")}
   ${X.picker||!X.clientes.length?picker:`<button class="btn dash" data-act="r-picker">${svg("plus")}Adicionar cliente ao ciclo</button>`}
@@ -559,7 +662,7 @@ function listaClientes(){
   const cs=D.clientes.filter(c=>norm(c.nome).includes(norm(S.cq))).sort((a,b)=>a.nome.localeCompare(b.nome,"pt"));
   if(!D.clientes.length)return'<div class="empty">Nenhum cliente cadastrado. Toque em "Novo" para cadastrar o primeiro.</div>';
   if(!cs.length)return'<p class="hint">Nenhum cliente com esse nome.</p>';
-  return cs.map(c=>{const s=saldoDe(c.nome);return`<button class="cli" data-act="editcli" data-n="${esc(c.nome)}" aria-current="${!!S.form&&norm(S.form.original)===norm(c.nome)}"><span class="cli-info"><strong>${esc(c.nome)}</strong><small>${c.materiais.length} ${c.materiais.length===1?"material":"materiais"}</small></span><span class="kst"><span class="kl">Restam</span><b class="${s.falta?"falta":"zero"}">${s.falta}<small>pç</small></b><span class="kl">Pronto</span><b class="${s.pronto?"pronto":"zero"}">${s.pronto}<small>pç</small></b></span></button>`}).join("");
+  return cs.map(c=>{const s=saldoDe(c.nome);return`<button class="cli" data-act="editcli" data-n="${esc(c.nome)}" aria-current="${!!S.form&&norm(S.form.original)===norm(c.nome)}"><span class="cli-info"><strong>${esc(c.nome)}</strong><small>${c.materiais.length} ${c.materiais.length===1?"material":"materiais"}</small></span><span class="kst"><span class="kl">Para lavar</span><b class="${s.falta?"falta":"zero"}">${s.falta}<small>pç</small></b><span class="kl">Limpo</span><b class="${s.pronto?"pronto":"zero"}">${s.pronto}<small>pç</small></b></span></button>`}).join("");
 }
 function formCliente(){
   const f=S.form,novo=!f.original;
@@ -568,7 +671,7 @@ function formCliente(){
     ?`<div class="mat on"><input class="inp" data-in="f-editval" value="${esc(f.editVal)}" aria-label="Novo nome para ${esc(m.nome)}"><button class="btn pri sm" data-act="f-editok" data-i="${i}">OK</button></div>`
     :`<div class="mat${m.on?" on":""}${S.fx.mat===i?" pop":""}"><label><input type="checkbox" data-act="f-tog" data-i="${i}"${m.on?" checked":""}>${esc(m.nome)}</label><button class="iconbtn" data-act="f-edit" data-i="${i}" aria-label="Renomear ${esc(m.nome)}">${svg("edit")}</button></div>`).join("");
   return`<div class="subhead"><button class="iconbtn" data-act="fechaform" aria-label="Voltar à lista">${svg("back")}</button><h2 class="t2">${novo?"Novo cliente":esc(f.original)}</h2></div>
-  ${s?`<div style="max-width:420px">${metricas(s,"Pronto para entregar")}</div>`:""}
+  ${s?`<div style="max-width:420px">${metricas(s,"Limpo, para entregar")}</div>`:""}
   <div class="grid2">
     <label class="field">Nome da empresa<input class="inp" data-in="f" data-k="nome" value="${esc(f.nome)}" placeholder="Ex.: HPE"${novo?"":" readonly"}></label>
     <label class="field">CNPJ<input class="inp" data-in="f" data-k="cnpj" value="${esc(f.cnpj)}" placeholder="00.000.000/0000-00" inputmode="numeric"></label>
@@ -587,6 +690,7 @@ function formCliente(){
 const largo=()=>matchMedia("(min-width:1100px)").matches;
 V.clientes=()=>{
   const lista=`<div class="sec" style="gap:12px"><h1 class="t">Clientes <small>${D.clientes.length} ${D.clientes.length===1?"cadastrado":"cadastrados"}</small></h1>
+    <button class="link" data-act="go" data-v="materiais" style="align-self:flex-start">Gerenciar lista de materiais</button>
     <div class="bar"><label class="search">${svg("search")}<input data-in="cq" value="${esc(S.cq)}" placeholder="Buscar cliente" aria-label="Buscar cliente"></label><button class="btn pri" data-act="novocli">${svg("plus")}Novo</button></div>
     <div id="cl-list" class="sec">${listaClientes()}</div></div>`;
   if(largo())return`${topo()}<div class="two">${lista}<div class="sec" id="fpane" style="gap:16px">${S.form?formCliente():'<div class="empty">Escolha um cliente na lista para ver e editar, ou toque em "Novo".</div>'}</div></div>`;
@@ -604,8 +708,101 @@ V.materiais=()=>{
     :`<div class="row"><div class="main"><strong>${esc(m.nome)}</strong><span>${uso(m.nome)} ${uso(m.nome)===1?"cliente":"clientes"}</span></div><button class="iconbtn" data-act="m-edit" data-i="${i}" aria-label="Renomear ${esc(m.nome)}">${svg("edit")}</button></div>`).join("")}</div>`;
 };
 
+function cfSeg(){
+  return Object.keys(TIPOS).map(k=>{const n=Object.values(CF[k]).filter(cDiv).length;
+    return`<button aria-pressed="${CF.tipo===k}" data-act="cf-tipo" data-v="${k}">${TIPOS[k]}${n?`<span class="cnum" aria-label="${n} ${n===1?"item não bate":"itens não batem"}">${n}</span>`:""}</button>`}).join("");
+}
+function cfTot(){
+  const rows=Object.values(CF[CF.tipo]),tn=rows.reduce((a,r)=>a+(+r.nf||0),0),tc=rows.reduce((a,r)=>a+r.c,0),d=tc-tn;
+  const cls=!rows.some(r=>r.nf!=="")?"":d===0?"ok":d<0?"falta":"sobra";
+  return`<span>Nota<b>${tn}</b></span><span>Contado<b>${tc}</b></span>${cls?`<span class="${cls}">Diferença<b>${d>0?"+"+d:d===0?"0":"−"+(-d)}</b></span>`:""}`;
+}
+function cfVeredito(){
+  const t=CF.tipo,nome=TIPOS[t].toLowerCase();
+  const usados=Object.entries(CF[t]).filter(([,r])=>r.nf!=="");
+  const div=usados.filter(([,r])=>cDiv(r));
+  if(!usados.length)return`<section class="verd"><h2>Comece pela nota</h2><p class="hint">Digite em "Nota" a quantidade de cada item da ${nome}. Depois conte as peças com os botões + e −.</p></section>`;
+  if(div.length)return`<section class="verd bad"><h2>${div.length} ${div.length===1?"item não bate":"itens não batem"}</h2><ul>${div.map(([m,r])=>`<li><b>${esc(m)}</b>: ${cStatus(r)[1].toLowerCase()}</li>`).join("")}</ul></section>`;
+  return`<section class="verd ok"><h2>Tudo confere</h2><p class="hint" style="color:var(--fg)">${usados.length===1?"O item da nota bate":"Os "+usados.length+" itens da nota batem"} com a contagem.</p></section>`;
+}
+function cfItem(m,ix){
+  const r=CF[CF.tipo][m]||{nf:"",c:0},[s,txt]=cStatus(r),bk=bulkConf(m);
+  return`<div class="cfitem ${s}" id="cf-${ix}"><div class="cftop"><div><div class="cfname">${esc(m)}</div><span class="cfst">${txt}</span></div>
+    <label class="nfbox"><span>Nota</span><input class="nfi" inputmode="numeric" data-in="cf-nf" data-ix="${ix}" value="${esc(r.nf)}" placeholder="0" aria-label="Quantidade na nota: ${esc(m)}"></label></div>
+    <div class="cnt${bk?"":" c3"}"><button class="m" data-act="cf-q" data-ix="${ix}" data-d="-1" aria-label="Menos um: ${esc(m)}">−</button>
+    <input inputmode="numeric" id="cfc-${ix}" data-in="cf-c" data-ix="${ix}" value="${r.c}" aria-label="Quantidade contada: ${esc(m)}">
+    <button data-act="cf-q" data-ix="${ix}" data-d="1" aria-label="Mais um: ${esc(m)}">+</button>${bk?`<button class="pk" data-act="cf-q" data-ix="${ix}" data-d="${bk}" aria-label="Mais ${bk}: ${esc(m)}">+${bk}</button>`:""}</div></div>`;
+}
+// atualiza só o item mexido, o aviso, os totais e as abas, sem redesenhar a tela (o foco e a rolagem ficam onde estão)
+function cfAtualiza(ix){
+  const m=cfMats()[ix],el=$("cf-"+ix);
+  if(el&&m){const[s,txt]=cStatus(CF[CF.tipo][m]);el.className="cfitem "+s;el.querySelector(".cfst").textContent=txt}
+  $("cf-ver").innerHTML=cfVeredito();$("cf-tot").innerHTML=cfTot();$("cf-seg").innerHTML=cfSeg();
+  S.cfForce=false;salvarConf();
+}
+function resumoConf(rec){
+  const d=rec.dataHora;
+  let o=`CONFERÊNCIA LAFELLI EPI'S — ${d.slice(8,10)}/${d.slice(5,7)}/${d.slice(0,4)} ${d.slice(11,16)}\n`;
+  if(rec.cliente)o+=`Cliente: ${rec.cliente}\n`;
+  if(rec.operador)o+=`Conferido por: ${rec.operador}\n`;
+  Object.keys(TIPOS).forEach(k=>{const rows=rec[k]||[];if(!rows.length)return;
+    o+=`\n${TIPOS[k].toUpperCase()}\n`;
+    rows.forEach(r=>{o+=`• ${r.material}: nota ${r.nf===""?"-":r.nf} / contado ${r.c} → ${cStatus(r)[1]}\n`});
+    o+=`Total: nota ${rows.reduce((a,r)=>a+(+r.nf||0),0)} / contado ${rows.reduce((a,r)=>a+r.c,0)}\n`;
+  });
+  return o;
+}
+const divRec=rec=>Object.keys(TIPOS).reduce((a,k)=>a+(rec[k]||[]).filter(cDiv).length,0);
+function listaConfs(){
+  const h=ler(HKEY,[]);
+  if(!h.length)return'<div class="empty">Nenhuma conferência concluída ainda. Ao concluir, o resumo fica guardado aqui para copiar de novo.</div>';
+  return`<div class="list">${h.slice(0,40).map(rec=>{
+    const aberto=S.cfOpen===rec.id,n=divRec(rec),id=esc(rec.id);
+    const tipos=Object.keys(TIPOS).filter(k=>(rec[k]||[]).length).map(k=>TIPOS[k]).join(" e ");
+    const tot=Object.keys(TIPOS).reduce((a,k)=>a+(rec[k]||[]).reduce((b,r)=>b+r.c,0),0);
+    const inner=`<div class="main"><strong>${esc(tipos)}${rec.cliente?" · "+esc(rec.cliente):""}</strong><span>${rotuloDia(rec.dataHora.slice(0,10))}, ${esc(rec.dataHora.slice(11,16))}${rec.operador?" · "+esc(rec.operador):""}</span><span style="font-weight:700;color:${n?"var(--bad)":"var(--ok)"}">${n?n+(n===1?" item não bateu":" itens não bateram"):"Tudo conferiu"}</span></div><span class="qtd"><b>${tot}</b><small>${tot===1?"peça":"peças"}</small></span>`;
+    const det=aberto?`<div class="det"><textarea class="rep" readonly id="rep-${id}" aria-label="Resumo da conferência">${esc(resumoConf(rec))}</textarea>
+      ${S.cfDel===rec.id?`<div class="msg bad abre" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="flex-basis:100%">Excluir esta conferência? Isso não pode ser desfeito.</span><button class="btn sm danger" data-act="cfh-del" data-id="${id}">${svg("trash")}Sim, excluir</button><button class="btn sm" data-act="cfh-delnao">Não</button></div>`
+      :`<div class="acts"><button class="btn sm" data-act="cfh-copiar" data-id="${id}">${svg("copy")}Copiar resumo</button><button class="btn sm danger" data-act="cfh-delask" data-id="${id}">${svg("trash")}Excluir</button></div>`}</div>`:"";
+    return`<div id="cfh-${id}"><button class="row" data-act="cfh-open" data-id="${id}" aria-expanded="${aberto}">${inner}</button>${det}</div>`;
+  }).join("")}</div>`;
+}
+V.conferencia=()=>{
+  const ms=cfMats();
+  const cls=[...D.clientes].sort((a,b)=>a.nome.localeCompare(b.nome,"pt"));
+  const algo=Object.keys(TIPOS).some(k=>Object.values(CF[k]).some(usada));
+  const cli=cls.length?`<div class="sec" style="gap:6px"><span class="lbl">Cliente</span><div class="pick">${cls.map(c=>[c.nome,c.nome]).map(([v,n])=>`<button class="btn sm opb" aria-pressed="${norm(v)===norm(CF.cliente)}" data-act="cf-cli" data-n="${esc(v)}">${esc(n)}</button>`).join("")}</div>${CF.cliente?"":'<p class="hint">Escolha o cliente: a lista mostra os materiais dele.</p>'}</div>`:"";
+  return`${topo()}<h1 class="t">Conferência <small>coleta e entrega</small></h1>
+  ${cli}
+  <div class="cfbar"><div class="seg s2" role="group" aria-label="Tipo de conferência" id="cf-seg">${cfSeg()}</div><div class="cftot" id="cf-tot" aria-live="polite">${cfTot()}</div></div>
+  <div id="cf-ver" aria-live="polite">${cfVeredito()}</div>
+  <div class="cfgrid">${ms.length?ms.map(cfItem).join(""):'<div class="empty">Nenhum material cadastrado. Cadastre os materiais na aba Materiais.</div>'}</div>
+  <div id="cf-msg"></div>
+  <div class="cfacts"><button class="btn pri big" data-act="cf-concluir">${svg("check")}Concluir e enviar</button>
+    ${algo?(S.cfLimpar?`<div class="msg bad abre" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="flex-basis:100%">Apagar a coleta e a entrega desta conferência e começar do zero?</span><button class="btn sm danger" data-act="cf-limpar">${svg("trash")}Sim, apagar</button><button class="btn sm" data-act="cf-limparnao">Não</button></div>`
+      :'<button class="link" data-act="cf-limparask" style="color:var(--bad)">Apagar contagem e começar do zero</button>'):""}</div>
+  <section class="sec" style="margin-top:10px"><div class="sechead"><h2 class="s">Conferências concluídas</h2><span class="hint" style="font-size:13px">resumos para copiar</span></div><div id="cf-hist">${listaConfs()}</div></section>`;
+};
+
+V.estoque=()=>{
+  const cls=[...D.clientes].sort((a,b)=>a.nome.localeCompare(b.nome,"pt"));
+  if(!D.saldoMat)return`${topo()}<h1 class="t">Estoque</h1><div class="empty">O estoque por material aparece quando o código da planilha estiver na versão 5. Cole o novo Codigo.gs, publique uma nova versão e toque em Atualizar dados agora, em Configurar.<button class="btn sm" data-act="go" data-v="config">${svg("gear")}Configurar</button></div>`;
+  const com=[],sem=[];
+  cls.forEach(c=>{const e=(estoqueDe(c.nome)||[]).filter(r=>r.lavar||r.limpo).sort((a,b)=>a.material.localeCompare(b.material,"pt"));(e.length?com:sem).push({c,e})});
+  const tl=com.reduce((a,x)=>a+x.e.reduce((b,r)=>b+r.lavar,0),0),tp=com.reduce((a,x)=>a+x.e.reduce((b,r)=>b+r.limpo,0),0);
+  const card=({c,e})=>{const l=e.reduce((a,r)=>a+r.lavar,0),p=e.reduce((a,r)=>a+r.limpo,0);
+    return`<section class="estq"><div class="eh"><strong>${esc(c.nome)}</strong><span>Para lavar <b class="${l?"falta":""}">${l}</b> · Limpo <b class="${p?"pron":""}">${p}</b></span></div>
+    <div class="shead" aria-hidden="true"><span>Material</span><span>Para lavar</span><span>Limpo</span></div>
+    ${e.map(r=>`<div class="srow"><strong>${esc(r.material)}</strong><span class="n ${r.lavar?"falta":"zero"}" aria-label="Para lavar ${r.lavar}">${r.lavar}<small>pç</small></span><span class="n ${r.limpo?"pronto":"zero"}" aria-label="Limpo ${r.limpo}">${r.limpo}<small>pç</small></span></div>`).join("")}</section>`};
+  return`${topo()}<h1 class="t">Estoque <small>por cliente e material</small></h1>
+  <p class="today"><b>Total</b><span><strong>${tl}</strong> para lavar</span><span><strong>${tp}</strong> ${tp===1?"limpa":"limpas"}, para entregar</span></p>
+  <p class="hint">A coleta (conferência) soma em "Para lavar". A lavagem encerrada passa para "Limpo". A entrega (conferência) tira do "Limpo".</p>
+  ${com.length?`<div class="cols">${com.map(card).join("")}</div>`:'<div class="empty">Nenhuma peça em estoque. As coletas registradas na Conferência aparecem aqui.</div>'}
+  ${sem.length?`<p class="hint">Sem estoque: ${sem.map(x=>esc(x.c.nome)).join(", ")}</p>`:""}`;
+};
+
 V.config=()=>`<div class="subhead"><button class="iconbtn" data-act="go" data-v="inicio" aria-label="Voltar ao início">${svg("back")}</button><h1 class="t2">Configurar</h1></div>
-  <p class="hint">Use o mesmo endereço e a mesma senha do app de conferência: os dois gravam na mesma planilha. Esses dados ficam guardados só neste aparelho.</p>
+  <p class="hint">Endereço e senha da planilha que guarda remessas, clientes e materiais. Esses dados ficam guardados só neste aparelho.</p>
   <div class="sec" style="gap:12px;max-width:560px">
     <label class="field">Endereço do Apps Script<input class="inp" id="c-url" value="${esc(CFG.url)}" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></label>
     <label class="field">Senha<input class="inp" id="c-token" type="password" value="${esc(CFG.token)}" autocomplete="off"></label>
@@ -624,9 +821,9 @@ V.config=()=>`<div class="subhead"><button class="iconbtn" data-act="go" data-v=
 function render(){
   const nav=S.view==="config"?"":S.view==="remessa"?"inicio":S.view;
   $("side").innerHTML=`<span class="brand">Lafelli · Lavanderia</span>`+
-    NAV.map(([v,t,ic])=>`<button class="navl${nav===v?" on":""}" data-act="go" data-v="${v}"${nav===v?' aria-current="page"':""}>${svg(ic)}${t}</button>`).join("")+
-    `<button class="btn pri" data-act="nova">${svg("plus")}Nova remessa</button>`+
-    (lavando()?`<button class="chip" data-act="go" data-v="inicio" style="margin:8px 6px 0">Lavando · <span data-timer="${esc(lavando().inicio)}">${fmtClock(decorrido(lavando()))}</span></button>`:"")+
+    NAV_LADO.map(([v,t,ic])=>`<button class="navl${nav===v?" on":""}" data-act="go" data-v="${v}"${nav===v?' aria-current="page"':""}>${svg(ic)}${t}</button>`).join("")+
+    `<button class="btn pri" data-act="nova">${svg("plus")}${R.clientes.some(c=>c.itens.length)?"Continuar remessa":"Nova remessa"}</button>`+
+    (lavando()&&S.view!=="inicio"?`<button class="chip" data-act="go" data-v="inicio" style="margin:8px 6px 0">Lavando · <span data-timer="${esc(lavando().inicio)}">${fmtClock(decorrido(lavando()))}</span></button>`:"")+
     `<div class="sstat">${statusHtml()}<button class="navl" data-act="go" data-v="config" style="min-height:46px;font-size:15px">${svg("gear")}Configurar</button></div>`;
   $("bottom").innerHTML=NAV.map(([v,t,ic])=>`<button class="navb${nav===v?" on":""}" data-act="go" data-v="${v}"${nav===v?' aria-current="page"':""}>${svg(ic)}${t}</button>`).join("");
   $("bottom").hidden=S.view==="remessa";
@@ -651,7 +848,7 @@ function renderSeguro(){
   if(a&&a.tagName==="INPUT"&&$("view").contains(a)){S.pending=true;return}
   render();
 }
-function go(v){S.view=v;S.rConfirm=false;if(v!=="remessa"){S.edit=null;S.eConfirm=false}if(v!=="historico")S.hDel=null;if(v!=="clientes")S.form=null;if(v!=="materiais")S.matEdit=null;if(v!=="config")S.cfgMsg="";render();window.scrollTo(0,0)}
+function go(v){S.view=v;S.rConfirm=false;if(v!=="remessa"){S.edit=null;S.eConfirm=false}if(v!=="historico")S.hDel=null;if(v!=="clientes")S.form=null;if(v!=="materiais")S.matEdit=null;if(v!=="config")S.cfgMsg="";if(v!=="conferencia"){S.cfLimpar=false;S.cfDel=null;S.cfForce=false}render();window.scrollTo(0,0)}
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
 function aviso(id,txt,kind){const el=$(id);if(el)el.innerHTML=txt?`<div class="msg ${kind} ${kind==="bad"?"sacode":"entra"}">${esc(txt)}</div>`:""}
 function atualizaTotais(){
@@ -807,6 +1004,42 @@ const A={
     S.cfgMsg=ok?`Ligado à planilha. ${D.clientes.length} clientes e ${D.materiais.length} materiais carregados.`:S.net;S.cfgKind=ok?"ok":"bad";
     render();if(ok)enviar();
   },
+  "cf-tipo":t=>{CF.tipo=t.dataset.v;salvarConf();render()},
+  "cf-cli":t=>{CF.cliente=t.dataset.n;S.cfForce=false;salvarConf();render()},
+  "cf-q":t=>{
+    const ix=+t.dataset.ix,m=cfMats()[ix];if(!m)return;
+    const r=cfRow(CF.tipo,m),antes=r.c;r.c=Math.max(0,r.c+(+t.dataset.d));
+    const inp=$("cfc-"+ix);if(inp){inp.value=r.c;if(r.c!==antes&&MOVE()){inp.classList.remove("bump");void inp.offsetWidth;inp.classList.add("bump")}}
+    cfAtualiza(ix);
+  },
+  "cf-concluir":()=>{
+    const linhas=k=>Object.entries(CF[k]).filter(([,r])=>usada(r)).map(([material,r])=>({material,nf:r.nf,c:r.c}));
+    const rec={id:uid(),dataHora:agoraLocal(),cliente:CF.cliente||"",operador:OP.atual||"",coleta:linhas("coleta"),entrega:linhas("entrega")};
+    if(!rec.cliente)return aviso("cf-msg","Escolha o cliente antes de concluir.","bad");
+    if(!rec.coleta.length&&!rec.entrega.length)return aviso("cf-msg","Digite a quantidade da nota ou conte pelo menos um item antes de concluir.","bad");
+    // entrega maior que o estoque limpo: só avisa; um segundo toque salva mesmo assim
+    const acima=rec.entrega.map(r=>({m:r.material,c:r.c,l:limpoDe(rec.cliente,r.material)})).filter(x=>x.l!==null&&x.c>x.l);
+    if(acima.length&&!S.cfForce){S.cfForce=true;return aviso("cf-msg","A entrega passa do estoque limpo de "+rec.cliente+": "+acima.map(x=>x.m+" ("+x.c+" entregues, "+x.l+" limpas)").join("; ")+". Confira a contagem. Para salvar mesmo assim, toque em Concluir e enviar de novo.","warn")}
+    S.cfForce=false;
+    const lin=[];[["coleta","Coleta"],["entrega","Entrega"]].forEach(([k,t])=>rec[k].forEach(r=>lin.push({tipo:t,item:r.material,nota:r.nf===""?"":+r.nf,contado:r.c,diferenca:r.nf===""?"":r.c-(+r.nf),situacao:cStatus(r)[1]})));
+    enfileirar({acao:"conferencia",id:rec.id,data:rec.dataHora.slice(0,10),cliente:rec.cliente,conferente:rec.operador,linhas:lin});
+    const h=ler(HKEY,[]);h.unshift(rec);gravar(HKEY,h.slice(0,200));
+    const cli=CF.cliente,tipo=CF.tipo;CF=novaConf();CF.cliente=cli;CF.tipo=tipo;salvarConf();
+    S.cfOpen=rec.id;S.cfLimpar=false;toast(configurado()?"Conferência enviada. O resumo está pronto para copiar.":"Conferência salva neste aparelho. Configure a planilha para enviar.");render();
+    const el=$("cfh-"+rec.id);if(el)el.scrollIntoView({behavior:MOVE()?"smooth":"auto",block:"center"});
+  },
+  "cf-limparask":()=>{S.cfLimpar=true;render()},
+  "cf-limparnao":()=>{S.cfLimpar=false;render()},
+  "cf-limpar":()=>{const cli=CF.cliente;CF=novaConf();CF.cliente=cli;salvarConf();S.cfLimpar=false;toast("Contagem apagada");render()},
+  "cfh-open":t=>{S.cfOpen=S.cfOpen===t.dataset.id?null:t.dataset.id;S.cfDel=null;$("cf-hist").innerHTML=listaConfs()},
+  "cfh-delask":t=>{S.cfDel=t.dataset.id;$("cf-hist").innerHTML=listaConfs()},
+  "cfh-delnao":()=>{S.cfDel=null;$("cf-hist").innerHTML=listaConfs()},
+  "cfh-del":t=>{gravar(HKEY,ler(HKEY,[]).filter(x=>x.id!==t.dataset.id));S.cfDel=null;S.cfOpen=null;toast("Conferência excluída");$("cf-hist").innerHTML=listaConfs()},
+  "cfh-copiar":t=>{
+    const ta=$("rep-"+t.dataset.id);if(!ta)return;
+    const fb=()=>{ta.focus();ta.select();toast("Texto selecionado. Use Copiar do seu aparelho.")};
+    try{navigator.clipboard.writeText(ta.value).then(()=>toast("Resumo copiado. Cole no WhatsApp ou no e-mail."),fb)}catch(e){fb()}
+  },
   "c-atualizar":async()=>{S.cfgMsg="Atualizando…";S.cfgKind="";render();const ok=await atualizar();rebuild();S.cfgMsg=ok?"Dados atualizados.":S.net;S.cfgKind=ok?"ok":"bad";render();if(ok)enviar()}
 };
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const f=A[t.dataset.act];if(f)f(t,e)});
@@ -824,6 +1057,12 @@ document.addEventListener("input",e=>{
   else if(k==="matNovo"){S.matNovo=t.value}
   else if(k==="m-editval"){S.matEditVal=t.value}
   else if(k==="opNovo"){S.opNovo=t.value}
+  else if(k==="cf-nf"||k==="cf-c"){
+    const ix=+t.dataset.ix,m=cfMats()[ix];if(!m)return;
+    const v=t.value.replace(/\D/g,"");t.value=v;const r=cfRow(CF.tipo,m);
+    if(k==="cf-nf")r.nf=v;else r.c=+v||0;
+    cfAtualiza(ix);
+  }
 });
 document.addEventListener("keydown",e=>{
   if(e.key!=="Enter")return;const k=e.target.dataset&&e.target.dataset.in;
@@ -841,6 +1080,8 @@ setInterval(()=>{if(!document.hidden)enviar()},60000);
 setInterval(()=>{document.querySelectorAll("[data-timer]").forEach(el=>{el.textContent=fmtClock(Date.now()-new Date(el.dataset.timer).getTime())})},1000);
 rebuild();render();enviar();
 </script>
+
+
 
 </body>
 </html>
